@@ -1,6 +1,6 @@
 /*
- * FluidMidiSeq - An example implementation of the MIDI player over FluidSynth
- * using the BW_Midi_Sequencer
+ * libBWFluidPlay - A wrapper library that implements the of the MIDI player
+ * over the FluidSynth using the BW_Midi_Sequencer
  *
  * Copyright (c) 2015-2026 Vitaly Novichkov <admin@wohlnet.ru>
  *
