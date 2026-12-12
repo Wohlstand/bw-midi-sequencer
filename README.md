@@ -29,6 +29,16 @@ When you embed this sequencer into a static library, you should rename a class b
 ```
 This is required to avoid a collision of ABI when using the same MIDI sequencer in multiple code files or when you are using this in a library project.
 
+Additionally you better to declare the BW_POINTER_SIZE macro that declares the size of the pointer, like, on 32-bit systems it has the 4 bytes size, and on 64-bit systems it will be 8 bytes.
+At CMake projects it's enough to add something like:
+```cmake
+add_definitions(-DBW_POINTER_SIZE=${CMAKE_SIZEOF_VOID_P})
+
+# or
+
+target_compile_definitions(mytarget PRIVATE -DBW_POINTER_SIZE=${CMAKE_SIZEOF_VOID_P})
+```
+
 ## Development and contribution notice
 The most active development of this sequence is going at the repository of [libADLMIDI](https://github.com/Wohlstand/libADLMIDI) project
 and gets sometimes synced to here too. Commits here are pretty large. If you interested to see more detailed changelog, you might want to
