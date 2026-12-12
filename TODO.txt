@@ -6,6 +6,7 @@ HMI support:
 + Complete restore MIDI state on loop jump (to avoid junk states being reset into the proper one).
 
 XMI support:
+- Implement an own XMI loader to drop last leftover from the WildMIDI.
 - Implement support of multiple songs playing (put song specific stuff into dedicated structure, and have an array of loaded and currently-playing songs!).
 
 EMIDI support:
