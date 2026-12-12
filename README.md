@@ -2,7 +2,7 @@
 
 ## Features
 * Support for streaming of MIDI, MUS, HMI, HMP, XMI (via built-in XMI2MID).
-* For the OPL2/OPL3 emulator using, it's possible to play IMF, KLM, and CMF files with OPL instrumentsshipped on aboard or streaming raw OPL commands.
+* For the OPL2/OPL3 emulator using, it's possible to play IMF, KLM, and CMF files with OPL instruments shipped on aboard or streaming raw OPL commands.
 * Built-in loops support:
   * Final-Fantasy VII loops via "loopStart" and "loopEnd" markers.
   * RPG Maker way via CC111 as a "loopStart".
