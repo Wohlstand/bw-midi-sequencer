@@ -8,6 +8,8 @@ set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH};${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 find_package(FluidSynth REQUIRED)
 
+add_definitions(-DBW_POINTER_SIZE=${CMAKE_SIZEOF_VOID_P})
+
 add_library(bwfluidplay STATIC
     fluid_seq.h
     fluid_seq.cpp
