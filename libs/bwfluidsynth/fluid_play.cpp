@@ -44,6 +44,12 @@ int main(int argc, char **argv)
 
     // Load the SoundFont
     soundfont = fluid_synth_sfload(m.getSynth(), soundFontPatch, 1);
+    if(soundfont < 0)
+    {
+        printf("Failed to load SoundFont %s!\n", soundFontPatch);
+        fflush(stdout);
+        return 1;
+    }
 
     if(!m.openMusicFile(argv[1]))
     {
