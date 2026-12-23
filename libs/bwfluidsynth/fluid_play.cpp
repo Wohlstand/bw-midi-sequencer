@@ -55,6 +55,32 @@ int main(int argc, char **argv)
     // Set loop enabled
     m.setLoop(true);
 
+    // Printing Meta-Data
+    const char *songTitle = m.getMusicTitle();
+    const char *songCopy = m.getMusicCopyright();
+    std::vector<std::string> tracks = m.getTrackTitles();
+    std::vector<FluidMidiSeq::BWMarkerEntry> markers = m.getMarkers();
+
+    if(songTitle && strlen(songTitle) > 0)
+    {
+        printf("Title: %s\n", songTitle);\
+        fflush(stdout);
+    }
+
+    if(songCopy && strlen(songCopy) > 0)
+    {
+        printf("Copyright: %s\n", songCopy);\
+        fflush(stdout);
+    }
+
+    for(std::vector<std::string>::iterator it = tracks.begin(); it != tracks.end(); ++it)
+        printf("Track: %s\n", it->c_str());
+
+    for(std::vector<FluidMidiSeq::BWMarkerEntry>::iterator it = markers.begin(); it != markers.end(); ++it)
+        printf("Marker: %g, %llu -> %s\n", it->pos_time, (unsigned long long)it->pos_ticks, it->label.c_str());
+
+    fflush(stdout);
+
     // Example of FluidSynth's reverb configuring
     fluid_synth_reverb_on(m.getSynth(), -1, 1);
     fluid_synth_set_reverb_group_roomsize(m.getSynth(), -1, 1.0);

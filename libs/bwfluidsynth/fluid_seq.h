@@ -26,6 +26,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string>
+#include <vector>
 
 #include <fluidsynth.h>
 
@@ -173,4 +174,44 @@ public:
      * @return Count of recorded data in bytes
      */
     int playBuffer(uint8_t *stream, int len);
+
+
+    /* META-DATA */
+
+    /**
+     * @brief MIDI marker entry
+     */
+    struct BWMarkerEntry
+    {
+        //! Label
+        std::string     label;
+        //! Position time in seconds
+        double          pos_time;
+        //! Position time in MIDI ticks
+        uint64_t        pos_ticks;
+    };
+
+    /**
+     * @brief Get music title
+     * @return music title string
+     */
+    const char *getMusicTitle() const;
+
+    /**
+     * @brief Get music copyright notice
+     * @return music copyright notice string
+     */
+    const char *getMusicCopyright() const;
+
+    /**
+     * @brief Get list of track titles
+     * @return array of track title strings
+     */
+    std::vector<std::string> getTrackTitles();
+
+    /**
+     * @brief Get list of MIDI markers
+     * @return Array of MIDI marker structures
+     */
+    std::vector<BWMarkerEntry> getMarkers();
 };

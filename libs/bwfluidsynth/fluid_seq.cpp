@@ -315,3 +315,43 @@ int FluidMidiSeq::playBuffer(uint8_t *stream, int len)
 {
     return m_sequencer->playStream(stream, static_cast<size_t>(len));
 }
+
+const char *FluidMidiSeq::getMusicTitle() const
+{
+    return m_sequencer->getMusicTitle();
+}
+
+const char *FluidMidiSeq::getMusicCopyright() const
+{
+    return m_sequencer->getMusicCopyright();
+}
+
+std::vector<std::string> FluidMidiSeq::getTrackTitles()
+{
+    std::vector<std::string> ret;
+
+    const BW_MidiSequencer::MusTrackTitlesList &titles = m_sequencer->getTrackTitles();
+
+    for(const BW_MidiSequencer::DataBlock* it = titles.begin(); it != titles.end(); ++it)
+        ret.push_back((const char*)m_sequencer->getData(*it));
+
+    return ret;
+}
+
+std::vector<FluidMidiSeq::BWMarkerEntry> FluidMidiSeq::getMarkers()
+{
+    std::vector<FluidMidiSeq::BWMarkerEntry> ret;
+    FluidMidiSeq::BWMarkerEntry e;
+
+    const BW_MidiSequencer::MusMarkersList &markers = m_sequencer->getMarkers();
+
+    for(const BW_MidiSequencer::MIDI_MarkerEntry* it = markers.begin(); it != markers.end(); ++it)
+    {
+        e.label.assign((const char*)m_sequencer->getData(it->label));
+        e.pos_ticks = it->pos_ticks;
+        e.pos_time = it->pos_time;
+        ret.push_back(e);
+    }
+
+    return ret;
+}
