@@ -17,7 +17,7 @@ add_library(bwfluidplay STATIC
 
 target_include_directories(bwfluidplay PRIVATE
     ${FluidSynth_INCLUDE_DIRS}
-    ${FluidPlay_SOURCE_DIR}/../../include
+    ${BWFluidPlay_SOURCE_DIR}/../../include
 )
 
 install(

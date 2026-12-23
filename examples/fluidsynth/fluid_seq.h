@@ -38,5 +38,5 @@ public:
 
     double Tick(double s, double granularity);
 
-    int playBuffer(uint8_t *stream, int len);    
+    int playBuffer(uint8_t *stream, int len);
 };
